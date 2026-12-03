@@ -1397,3 +1397,174 @@ route();
 </script>
 </body>
 </html>
+<div style="width:100%;background:#FBF9FF">
+<div style="max-width:880px;margin:0 auto;box-sizing:border-box;padding:24px 24px 64px;display:flex;flex-direction:column;gap:24px">
+<a href="#/" style="color:#6F42D1;font-weight:600;font-size:15px;text-decoration:none;padding:8px 0">Kembali ke senarai misi</a>
+
+<div style="background:#6F42D1;color:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:14px;font-weight:600;color:#FFC857">Misi 10, Poligami</div>
+<h1 style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:48px;line-height:1;letter-spacing:-1px">The Fairness Challenge</h1>
+<p style="font-size:16px;line-height:1.6;color:#F1EBFF">Simulasikan keadaan seorang suami yang mempertimbangkan poligami. Isi profil, agihkan nafkah dan kediaman, susun giliran bermalam selama 14 hari, dan lihat status syarak berdasarkan syarat keadilan zahir. Di hujung, jana logsheet peribadi dan muat turun sebagai Excel.</p>
+</div>
+
+<!-- A. PROFIL SUAMI -->
+<div style="background:#fff;border:2px solid #E4D9FA;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<h2 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:26px">1. Profil suami</h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<label for="pgIncome" style="font-size:14px;font-weight:600">Pendapatan bersih bulanan (RM)</label>
+<input id="pgIncome" type="number" min="0" step="50" value="{{inc}}" onInput="{{ setInc }}" style="font-size:16px;padding:12px 14px;border:2px solid #6F42D1;border-radius:12px;min-height:44px;box-sizing:border-box;width:100%">
+</div>
+<div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<label for="pgExist" style="font-size:14px;font-weight:600">Tanggungan lain sedia ada, Rumah 1 (RM)</label>
+<input id="pgExist" type="number" min="0" step="50" value="{{exist}}" onInput="{{ setExist }}" style="font-size:16px;padding:12px 14px;border:2px solid #6F42D1;border-radius:12px;min-height:44px;box-sizing:border-box;width:100%">
+<span style="font-size:12px;color:#4A3F66;line-height:1.5">Contohnya hutang, persekolahan anak, utiliti dan ubat. Makanan, pakaian dan kediaman diisi di bahagian 2.</span>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-size:14px;font-weight:600">Alasan atau keperluan berpoligami</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{reasons}}" as="r" hint-placeholder-count="4">
+<button onClick="{{ r.pick }}" style="background:{{r.bg}};color:{{r.fg}};border:2px solid #6F42D1;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px">{{r.t}}</button>
+</sc-for>
+</div>
+<label for="pgReasonNote" style="font-size:14px;font-weight:600;padding-top:6px">Catatan alasan (pilihan)</label>
+<textarea id="pgReasonNote" rows="2" value="{{reasonNote}}" onInput="{{ setReasonNote }}" style="font-size:15px;line-height:1.5;padding:12px 14px;border:2px solid #E4D9FA;border-radius:12px;resize:vertical;box-sizing:border-box;width:100%"></textarea>
+</div>
+</div>
+
+<!-- B. NAFKAH DAN KEDIAMAN -->
+<div style="background:#fff;border:2px solid #E4D9FA;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<h2 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:26px">2. Agihan nafkah dan kediaman</h2>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-size:14px;font-weight:600">Kediaman</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button onClick="{{ pickSeparate }}" style="background:{{sepBg}};color:{{sepFg}};border:2px solid #6F42D1;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px">Rumah berasingan</button>
+<button onClick="{{ pickShared }}" style="background:{{shBg}};color:{{shFg}};border:2px solid #6F42D1;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px">Kongsi satu rumah</button>
+</div>
+</div>
+<sc-if value="{{shared}}" hint-placeholder-val="{{ false }}">
+<div style="background:#FFF3D6;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:14px;font-weight:600">Adakah kedua-dua isteri bersetuju tinggal sebumbung?</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button onClick="{{ consentYes }}" style="background:{{cyBg}};color:{{cyFg}};border:2px solid #6F42D1;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px">Ya, bersetuju</button>
+<button onClick="{{ consentNo }}" style="background:{{cnBg}};color:{{cnFg}};border:2px solid #6F42D1;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px">Tidak bersetuju</button>
+</div>
+<p style="font-size:14px;line-height:1.6;color:{{sharedColor}}"><b>{{sharedMsg}}</b></p>
+</div>
+</sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<sc-for list="{{houses}}" as="h" hint-placeholder-count="2">
+<div style="flex:1 1 320px;min-width:0;background:#F1EBFF;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+<div style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:24px;color:#4E2AA8">{{h.name}}</div>
+<sc-for list="{{h.rows}}" as="r" hint-placeholder-count="3">
+<div>
+<label for="{{r.id}}" style="font-size:14px">{{r.label}}: <b>RM{{r.value}}</b></label>
+<input id="{{r.id}}" type="range" min="0" max="3000" step="50" value="{{r.value}}" onInput="{{ r.set }}" aria-label="{{r.label}}">
+</div>
+</sc-for>
+<div style="font-size:14px;font-weight:600">Jumlah: RM{{h.total}}</div>
+</div>
+</sc-for>
+</div>
+<div style="background:{{balBg}};border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline">
+<div style="font-size:14px;font-weight:600">Baki bulanan</div>
+<div style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:32px;line-height:1.1;color:{{balColor}}">{{balText}}</div>
+<div style="font-size:13px;color:#4A3F66">Pendapatan RM{{incV}}, tolak tanggungan RM{{existV}} dan agihan RM{{allocTotal}}.</div>
+</div>
+</div>
+
+<!-- C. GILIRAN BERMALAM -->
+<div style="background:#fff;border:2px solid #E4D9FA;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px">
+<h2 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:26px">3. Giliran bermalam (al-qasm), 14 hari</h2>
+<p style="font-size:14px;line-height:1.6;color:#4A3F66">Ketuk satu hari untuk menukar antara Rumah 1 dan Rumah 2. Giliran yang saksama ialah 1 : 1.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button onClick="{{ quickAlt }}" style="background:#FFFFFF;color:#4E2AA8;border:2px solid #6F42D1;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px">Selang-seli (7 : 7)</button>
+<button onClick="{{ quickR1 }}" style="background:#FFFFFF;color:#4E2AA8;border:2px solid #6F42D1;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px">Semua Rumah 1</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="14">
+<button onClick="{{ d.toggle }}" style="flex:1 1 76px;min-width:0;background:{{d.bg}};color:{{d.fg}};border:2px solid #6F42D1;border-radius:12px;padding:8px 6px;font-size:13px;font-weight:600;cursor:pointer;min-height:56px;display:flex;flex-direction:column;gap:2px"><span>Hari {{d.n}}</span><span>{{d.house}}</span></button>
+</sc-for>
+</div>
+<div style="font-size:15px;font-weight:600">Rumah 1: {{c1}} malam, Rumah 2: {{c2}} malam</div>
+</div>
+
+<!-- STATUS SEMASA -->
+<div style="display:flex;flex-direction:column;gap:14px">
+<h2 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:26px">4. Semakan syarat keadilan</h2>
+<div style="background:{{stBg}};border:2px solid {{stBorder}};border-radius:20px;padding:20px 24px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:13px;font-weight:600">Status hukum (simulasi)</div>
+<div style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:32px;line-height:1.1">{{statusLabel}}</div>
+<p style="font-size:15px;line-height:1.65">{{statusText}}</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="6">
+<div style="display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #E4D9FA;border-radius:14px;padding:12px 16px">
+<span style="flex:0 0 14px;height:14px;border-radius:999px;background:{{c.dot}};margin-top:5px"></span>
+<div style="min-width:0"><div style="font-size:15px;font-weight:600">{{c.label}}: {{c.result}}</div><div style="font-size:14px;line-height:1.55;color:#4A3F66">{{c.text}}</div></div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<!-- NOTA REFLEKSI + JANA -->
+<div style="background:#fff;border:2px solid #E4D9FA;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px">
+<h2 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:26px">5. Nota refleksi peribadi</h2>
+<label for="pgNote" style="font-size:14px;line-height:1.6">Adakah tanggungjawab sedia ada masih dapat dipenuhi? Apa yang diperlukan oleh keadilan selain wang? Tulis jawapan anda.</label>
+<textarea id="pgNote" rows="4" value="{{note}}" onInput="{{ setNote }}" style="font-size:15px;line-height:1.5;padding:12px 14px;border:2px solid #E4D9FA;border-radius:12px;resize:vertical;box-sizing:border-box;width:100%"></textarea>
+<button onClick="{{ finish }}" style="align-self:flex-start;background:#1E1536;color:#fff;border:none;border-radius:999px;padding:14px 26px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px">Selesaikan simulasi dan jana sheet saya</button>
+</div>
+
+<!-- LOGSHEET -->
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div id="pgLogsheet" style="background:#fff;border:3px solid #1E1536;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="font-size:13px;font-weight:600;color:#6F42D1">FikhTok, Poligami</div>
+<h2 style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:34px;line-height:1.05">Personal Simulation Logsheet</h2>
+<div style="font-size:13px;color:#4A3F66">Dijana pada {{genDate}}</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px">1. Ringkasan belanjawan</h3>
+<sc-for list="{{budgetRows}}" as="b" hint-placeholder-count="10">
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;border-bottom:1px solid #E4D9FA;padding:6px 0;font-weight:{{b.w}}"><span>{{b.k}}</span><span>{{b.v}}</span></div>
+</sc-for>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px">2. Jadual giliran bermalam</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="14">
+<div style="flex:1 1 76px;min-width:0;background:{{d.bg}};color:{{d.fg}};border-radius:10px;padding:6px;font-size:13px;font-weight:600;text-align:center">Hari {{d.n}}<br>{{d.house}}</div>
+</sc-for>
+</div>
+<div style="font-size:15px;font-weight:600">Rumah 1: {{c1}} malam, Rumah 2: {{c2}} malam</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px">3. Status hukum dan ulasan syarak</h3>
+<div style="background:{{stBg}};border-radius:14px;padding:14px 18px"><div style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:26px">{{statusLabel}}</div><p style="font-size:14px;line-height:1.65;padding-top:4px">{{statusText}}</p></div>
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="6">
+<div style="font-size:14px;line-height:1.55"><b>{{c.label}}: {{c.result}}.</b> {{c.text}}</div>
+</sc-for>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:6px">
+<h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px">4. Nota refleksi peribadi</h3>
+<div style="font-size:14px"><b>Alasan:</b> {{reasonText}}</div>
+<div style="font-size:14px;line-height:1.6;white-space:pre-line"><b>Catatan alasan:</b> {{reasonNoteShown}}</div>
+<div style="font-size:14px;line-height:1.6;white-space:pre-line"><b>Refleksi:</b> {{noteShown}}</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<button onClick="{{ download }}" style="background:#6F42D1;color:#fff;border:none;border-radius:999px;padding:14px 26px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px">Muat turun Excel (.xlsx)</button>
+<button onClick="{{ editAgain }}" style="background:#FFFFFF;color:#4E2AA8;border:2px solid #6F42D1;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px">Ubah simulasi</button>
+</div>
+<p style="font-size:14px;color:#4A3F66">{{xmsg}}</p>
+</div>
+</sc-if>
+
+<p style="font-size:13px;line-height:1.6;color:#4A3F66">Ini simulasi pendidikan berdasarkan prinsip yang dirumuskan daripada Al-Fiqh al-Manhaji. Ia bukan fatwa dan tidak menggantikan nasihat pihak berautoriti agama. Keadilan batin, kebenaran mahkamah dan syarat undang-undang negeri berada di luar simulasi ini. Ambang dan peraturan status perlu disahkan oleh pensyarah sebelum diedarkan.</p>
+</div>
+</div>
